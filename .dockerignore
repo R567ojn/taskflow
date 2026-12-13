@@ -1,5 +1,11 @@
-.venv
 .git
-tests
+.github
+.venv
 __pycache__
+*.pyc
 .env
+tests/
+docs/
+infra/
+leaky.tar
+sbom.json
