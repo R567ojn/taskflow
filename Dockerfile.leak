@@ -1,0 +1,2 @@
+FROM alpine:3.19
+RUN echo "SECRET=hunter2" > /tmp/secret && cat /tmp/secret && rm /tmp/secret
