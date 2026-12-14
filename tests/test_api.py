@@ -46,3 +46,10 @@ def test_create_task_returns_201():
 def test_readyz_ok_when_db_up():
     main.pool, _ = _fake_pool()
     assert TestClient(main.app).get("/readyz").status_code == 200
+
+
+def test_complete_endpoint_enqueues_message():
+    main.rq = MagicMock()
+    resp = TestClient(main.app).post("/tasks/5/complete")
+    assert resp.status_code == 202
+    assert "tasks:complete" in main.rq.rpush.call_args[0]
