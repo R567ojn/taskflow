@@ -1,0 +1,10 @@
+# RBAC audit
+
+## Subjects bound to cluster-admin or to a role with wildcard verbs
+- Group/-/system:masters via cluster-admin (cluster-admin): built in to Kubernetes or kube-system, justified
+- User/-/kube-apiserver-kubelet-client via kubeadm:apiserver-kubelet-client (system:kubelet-api-admin): REVIEW: not a built-in grant
+- Group/-/kubeadm:cluster-admins via kubeadm:cluster-admins (cluster-admin): REVIEW: not a built-in grant
+
+## ClusterRoles containing wildcard verbs
+- cluster-admin
+- system:kubelet-api-admin

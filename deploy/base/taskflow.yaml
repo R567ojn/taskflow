@@ -16,6 +16,7 @@ spec:
         runAsUser: 10001
         seccompProfile: { type: RuntimeDefault }
       terminationGracePeriodSeconds: 30
+      serviceAccountName: taskflow
       containers:
         - name: api
           image: taskflow:1.0.0

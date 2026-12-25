@@ -1,0 +1,16 @@
+node/taskflow-worker2 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-jh526, kube-system/kube-proxy-sd9k9
+evicting pod default/taskflow-6f7cd7d8b9-xg89b
+evicting pod default/taskflow-6f7cd7d8b9-rgcdt
+evicting pod default/taskflow-6f7cd7d8b9-4bwhg
+evicting pod default/taskflow-6f7cd7d8b9-v5rkh
+evicting pod default/taskflow-6f7cd7d8b9-s6j6t
+evicting pod default/taskflow-6f7cd7d8b9-9ctvb
+pod/taskflow-6f7cd7d8b9-xg89b evicted
+pod/taskflow-6f7cd7d8b9-v5rkh evicted
+pod/taskflow-6f7cd7d8b9-9ctvb evicted
+pod/taskflow-6f7cd7d8b9-s6j6t evicted
+pod/taskflow-6f7cd7d8b9-4bwhg evicted
+pod/taskflow-6f7cd7d8b9-rgcdt evicted
+node/taskflow-worker2 drained
+lowest ready during drain: 6

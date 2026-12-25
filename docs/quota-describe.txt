@@ -1,0 +1,15 @@
+Name:                   team-quota
+Namespace:              default
+Resource                Used   Hard
+--------                ----   ----
+limits.memory           4Gi    16Gi
+persistentvolumeclaims  1      6
+pods                    16     40
+requests.cpu            1450m  4
+requests.memory         2Gi    8Gi
+Name:       default-limits
+Namespace:  default
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   cpu       -    -    100m             -              -
+Container   memory    -    1Gi  128Mi            256Mi          -
