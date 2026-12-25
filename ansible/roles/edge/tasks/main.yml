@@ -1,0 +1,43 @@
+- name: Ensure nginx is installed
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+# The manual's config says "default_server"; Ubuntu's packaged default site claims it too, and nginx refuses to start.
+- name: Remove the packaged default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+# The manual validates with "nginx -t -c /etc/nginx/nginx.conf", which checks the OLD main config and never looks
+# at the new file, so a broken file would still be installed. This helper wraps the candidate file in a minimal
+# nginx config and tests that instead.
+- name: Install the snippet validator
+  ansible.builtin.copy:
+    dest: /usr/local/bin/nginx-validate-snippet
+    mode: "0755"
+    content: |
+      #!/bin/sh
+      t=$(mktemp)
+      printf 'events {}\nhttp {\n  include %s;\n}\n' "$1" > "$t"
+      nginx -t -c "$t"
+      rc=$?
+      rm -f "$t"
+      exit $rc
+
+- name: Deploy the reverse proxy configuration
+  ansible.builtin.template:
+    src: proxy.conf.j2
+    dest: /etc/nginx/conf.d/taskflow.conf
+    owner: root
+    mode: "0644"
+    validate: "/usr/local/bin/nginx-validate-snippet %s"   # never install a broken config
+  notify: reload nginx
+
+- name: Ensure nginx is running and enabled
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

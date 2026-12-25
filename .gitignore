@@ -12,3 +12,5 @@ sbom.json
 .terraform/
 tfplan
 crash.log
+packer_cache/
+*.retry
