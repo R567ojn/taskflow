@@ -9,3 +9,6 @@ coverage.xml
 cosign.key
 leaky.tar
 sbom.json
+.terraform/
+tfplan
+crash.log
