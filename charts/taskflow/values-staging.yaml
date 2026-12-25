@@ -1,0 +1,5 @@
+replicaCount: 2
+autoscaling: { enabled: false }
+podDisruptionBudget: { enabled: true, minAvailable: 1 }
+env: { logLevel: info }
+ingress: { host: taskflow.staging.localtest.me }

@@ -77,3 +77,14 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: true
       - run: echo "Published digest ${{ steps.push.outputs.digest }}" >> $GITHUB_STEP_SUMMARY
+
+  promote-dev:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record the digest for promotion
+        run: |
+          yq -i '.image.digest = "${{ needs.build.outputs.digest }}"' charts/taskflow/values-dev.yaml
+          echo "Promoting ${{ needs.build.outputs.digest }}" >> $GITHUB_STEP_SUMMARY

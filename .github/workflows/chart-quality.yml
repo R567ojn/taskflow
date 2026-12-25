@@ -1,0 +1,24 @@
+name: chart-quality
+on:
+  pull_request:
+    paths: ["charts/**", ".github/workflows/chart-quality.yml"]
+  push:
+    branches: [main]
+    paths: ["charts/**"]
+jobs:
+  chart:
+    name: chart lint and schema check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: helm lint for every environment
+        run: |
+          for e in dev staging prod; do
+            helm lint charts/taskflow -f charts/taskflow/values-$e.yaml
+          done
+      - name: Render and validate against Kubernetes schemas
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          for e in dev staging prod; do
+            helm template taskflow-$e charts/taskflow -f charts/taskflow/values-$e.yaml | ./kubeconform -strict -summary -ignore-missing-schemas
+          done
