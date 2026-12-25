@@ -1,0 +1,8 @@
+TaskFlow release {{ .Release.Name }} installed in namespace {{ .Release.Namespace }}.
+
+Verify it:
+  kubectl -n {{ .Release.Namespace }} rollout status deployment/{{ .Release.Name }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }} 8080:80
+  curl localhost:8080/healthz
+Or run the built-in check:
+  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}
