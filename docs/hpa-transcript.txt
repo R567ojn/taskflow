@@ -1,0 +1,26 @@
+# HPA transcript 2026-12-15 (sampled every 15s during a 4 minute k6 load, 60 virtual users)
+t+15s  taskflow   Deployment/taskflow   cpu: 4%/70%   3     12    3     22m
+t+30s  taskflow   Deployment/taskflow   cpu: 4%/70%   3     12    3     23m
+t+45s  taskflow   Deployment/taskflow   cpu: 4%/70%   3     12    3     23m
+t+60s  taskflow   Deployment/taskflow   cpu: 6%/70%   3     12    3     23m
+t+75s  taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     23m
+t+90s  taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     24m
+t+105s  taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     24m
+t+120s  taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     24m
+t+135s  taskflow   Deployment/taskflow   cpu: 4%/70%   3     12    3     24m
+t+150s  taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     25m
+t+165s  taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     25m
+t+180s  taskflow   Deployment/taskflow   cpu: 638%/70%   3     12    3     25m
+t+195s  taskflow   Deployment/taskflow   cpu: 945%/70%   3     12    3     26m
+t+210s  taskflow   Deployment/taskflow   cpu: 890%/70%   3     12    7     26m
+t+225s  taskflow   Deployment/taskflow   cpu: 693%/70%   3     12    12    26m
+t+240s  taskflow   Deployment/taskflow   cpu: 421%/70%   3     12    12    26m
+t+255s  taskflow   Deployment/taskflow   cpu: 230%/70%   3     12    12    27m
+t+270s  taskflow   Deployment/taskflow   cpu: 257%/70%   3     12    12    27m
+t+285s  taskflow   Deployment/taskflow   cpu: 248%/70%   3     12    12    27m
+t+300s  taskflow   Deployment/taskflow   cpu: 251%/70%   3     12    12    27m
+t+315s  taskflow   Deployment/taskflow   cpu: 249%/70%   3     12    12    28m
+t+330s  taskflow   Deployment/taskflow   cpu: 255%/70%   3     12    12    28m
+t+345s  taskflow   Deployment/taskflow   cpu: 252%/70%   3     12    12    28m
+t+360s  taskflow   Deployment/taskflow   cpu: 261%/70%   3     12    12    29m
+t+375s  taskflow   Deployment/taskflow   cpu: 241%/70%   3     12    12    29m
