@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: taskflow
+  annotations:
+    # Bounded waits. Defaults are about 60s: a hung dependency would hold a connection slot for a minute,
+    # and enough of them exhaust the proxy's workers and take the whole front end down.
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "2"   # a healthy pod accepts a connection in milliseconds
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "10"     # the slowest legitimate endpoint answers well within this
+    # Retry only on connection errors and timeouts, and at most once more (2 tries in total),
+    # so a failing backend sees at most double load, not a retry storm.
+    nginx.ingress.kubernetes.io/proxy-next-upstream: "error timeout"
+    nginx.ingress.kubernetes.io/proxy-next-upstream-tries: "2"
+    cert-manager.io/cluster-issuer: selfsigned
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [taskflow.localtest.me]
+      secretName: taskflow-tls
+  rules:
+    - host: taskflow.localtest.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: taskflow, port: { name: http } } }

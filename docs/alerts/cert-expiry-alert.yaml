@@ -1,0 +1,26 @@
+# TC 9.1. Prometheus alert rule (applied in Session 11 when Prometheus exists).
+# cert-manager exports certmanager_certificate_expiration_timestamp_seconds for every Certificate.
+#
+# Why 21 days and not 2:
+# - cert-manager renews automatically, normally when a third of the lifetime is left (30 days for a 90 day certificate).
+#   So a certificate that is still unrenewed at 21 days means automatic renewal has already been failing for about
+#   9 days. That is a real fault, and the alert marks it.
+# - Renewal failures (issuer unreachable, DNS or challenge broken, rate limits, expired credentials) are often not
+#   fixable in minutes. People need time to notice, diagnose, get a change approved and deploy, across
+#   weekends, holidays and change freezes.
+# - At 2 days left there is no safety margin: one weekend and one slow approval is an outage.
+groups:
+  - name: certificates
+    rules:
+      - alert: CertificateExpiringSoon
+        expr: (certmanager_certificate_expiration_timestamp_seconds - time()) < 21 * 24 * 3600
+        for: 15m
+        labels: { severity: ticket }
+        annotations:
+          summary: "Certificate {{ $labels.name }} in {{ $labels.namespace }} expires in under 21 days"
+      - alert: CertificateExpiryCritical
+        expr: (certmanager_certificate_expiration_timestamp_seconds - time()) < 7 * 24 * 3600
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: "Certificate {{ $labels.name }} in {{ $labels.namespace }} expires in under 7 days"

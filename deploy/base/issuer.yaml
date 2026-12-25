@@ -1,0 +1,6 @@
+# No public DNS here, so Let's Encrypt cannot reach the cluster to validate.
+# A self-signed issuer exercises exactly the same cert-manager mechanism.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata: { name: selfsigned }
+spec: { selfSigned: {} }
