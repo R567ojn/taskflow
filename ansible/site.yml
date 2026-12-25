@@ -1,0 +1,4 @@
+- hosts: edge:default   # "default" is the host name Packer uses when it bakes an image
+  gather_facts: true
+  roles:
+    - edge
