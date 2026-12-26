@@ -1,0 +1,15 @@
+    EXECUTION
+    iteration_duration...: avg=25.62ms min=3.2ms  med=20.26ms max=602.68ms p(90)=46.13ms p(95)=57.66ms
+    iterations...........: 4000    749.770365/s
+    vus..................: 20      min=20           max=20
+    vus_max..............: 20      min=20           max=20
+
+    NETWORK
+    data_received........: 616 kB  116 kB/s
+    data_sent............: 412 kB  77 kB/s
+
+
+
+
+running (0m05.3s), 00/20 VUs, 4000 complete and 0 interrupted iterations
+c    ✓ [ 100% ] 20 VUs  0m05.3s/3m0s  4000/4000 shared iters

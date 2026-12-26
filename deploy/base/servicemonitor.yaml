@@ -1,0 +1,11 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: taskflow
+  labels: { release: monitoring }   # must match the Prometheus selector
+spec:
+  selector: { matchLabels: { app: taskflow } }
+  endpoints:
+    - port: http
+      path: /metrics/       # trailing slash: the app mounts the metrics app at /metrics
+      interval: 15s
