@@ -1,5 +1,6 @@
 """OpenTelemetry tracing helper (opt-in; needs requirements-tracing.txt and a collector such as Tempo).
 Used for TC 11.2. Kept out of src/ so the default image stays small."""
+
 import logging
 import os
 
@@ -22,7 +23,10 @@ def configure(service_name: str = "taskflow") -> None:
     )
     provider.add_span_processor(
         BatchSpanProcessor(
-            OTLPSpanExporter(endpoint=os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://tempo:4317"), insecure=True)
+            OTLPSpanExporter(
+                endpoint=os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://tempo:4317"),
+                insecure=True,
+            )
         )
     )
     trace.set_tracer_provider(provider)
