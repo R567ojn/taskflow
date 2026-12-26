@@ -19,7 +19,7 @@ spec:
       serviceAccountName: taskflow
       containers:
         - name: api
-          image: taskflow:1.0.0
+          image: taskflow:1.2.0
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000, name: http }]
           env:
@@ -55,7 +55,7 @@ spec:
 ---
 apiVersion: v1
 kind: Service
-metadata: { name: taskflow }
+metadata: { name: taskflow, labels: { app: taskflow } }
 spec:
   selector: { app: taskflow }
   ports: [{ name: http, port: 80, targetPort: http }]
@@ -72,7 +72,7 @@ spec:
       securityContext: { runAsNonRoot: true, runAsUser: 10001 }
       containers:
         - name: worker
-          image: taskflow:1.0.0
+          image: taskflow:1.2.0
           imagePullPolicy: IfNotPresent
           command: ["python", "-m", "src.worker"]
           env:

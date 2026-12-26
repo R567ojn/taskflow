@@ -110,3 +110,12 @@ def create_task(task: Task):
 def complete_task(task_id: int):
     rq.rpush("tasks:complete", json.dumps({"id": task_id}))
     return {"status": "queued", "id": task_id}
+
+
+# --- observability (Session 11) ---
+from starlette.middleware.base import BaseHTTPMiddleware  # noqa: E402
+
+from src.telemetry import metrics_app, metrics_middleware  # noqa: E402
+
+app.add_middleware(BaseHTTPMiddleware, dispatch=metrics_middleware)
+app.mount("/metrics", metrics_app)
