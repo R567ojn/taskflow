@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: taskflow-blue, labels: { app: taskflow-bg, version: blue } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: taskflow-bg, version: blue } }
+  template:
+    metadata: { labels: { app: taskflow-bg, version: blue } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: api
+          image: taskflow:1.5.0
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8000, name: http }]
+          env:
+            - { name: APP_VERSION, value: "blue" }
+            - { name: REDIS_URL, value: "redis://redis:6379/0" }
+            - { name: DATABASE_URL, value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)" }
+          envFrom: [{ secretRef: { name: db-credentials } }]
+          readinessProbe: { httpGet: { path: /readyz, port: http }, periodSeconds: 3 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
