@@ -19,12 +19,12 @@ spec:
       serviceAccountName: taskflow
       containers:
         - name: api
-          image: taskflow:1.2.0
+          image: taskflow:1.5.0
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000, name: http }]
           env:
             - name: APP_VERSION
-              value: "1.0.0"
+              value: "1.5.0"
             - name: REDIS_URL
               value: redis://redis:6379/0
             - name: DATABASE_URL

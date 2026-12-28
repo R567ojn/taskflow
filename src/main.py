@@ -50,7 +50,7 @@ def startup() -> None:
             with cursor() as cur:
                 cur.execute(
                     "CREATE TABLE IF NOT EXISTS tasks ("
-                    "id SERIAL PRIMARY KEY, title TEXT NOT NULL, "
+                    "id SERIAL PRIMARY KEY, name TEXT NOT NULL, "
                     "done BOOLEAN NOT NULL DEFAULT false)"
                 )
             log.info(json.dumps({"event": "db_connected", "attempt": attempt}))
@@ -84,7 +84,7 @@ def readyz():
 
 @app.get("/tasks")
 def list_tasks(done: bool | None = Query(default=None)):
-    sql = "SELECT id, title, done FROM tasks"
+    sql = "SELECT id, name, done FROM tasks"
     params: tuple = ()
     if done is not None:
         sql += " WHERE done = %s"
@@ -99,7 +99,7 @@ def list_tasks(done: bool | None = Query(default=None)):
 def create_task(task: Task):
     with cursor() as cur:
         cur.execute(
-            "INSERT INTO tasks (title, done) VALUES (%s, %s) RETURNING id",
+            "INSERT INTO tasks (name, done) VALUES (%s, %s) RETURNING id",
             (task.title, task.done),
         )
         task_id = cur.fetchone()[0]
