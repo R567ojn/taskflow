@@ -1,0 +1,40 @@
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
+metadata:
+  name: verify-image-signature
+  annotations:
+    policies.kyverno.io/description: >-
+      Images from the lab registry must carry a cosign signature made with the key in cosign.pub.
+      The lab registry is plain HTTP and has no transparency log, so the log checks are switched off (lab only).
+spec:
+  validationActions: [Deny]
+  failurePolicy: Fail
+  webhookConfiguration:
+    timeoutSeconds: 30
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  matchImageReferences:
+    - glob: "172.19.0.5:5000/taskflow*"
+    - glob: "kind-registry:5000/taskflow*"
+  attestors:
+    - name: cosign
+      cosign:
+        key:
+          data: |
+            -----BEGIN PUBLIC KEY-----
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEn6XSqSpDS/S+znz1XiHrSDYfTTl2
+            o7TqcL8SAA+IGeoSkL7+3r+chetWWMKB/pqOqUGsjpviIsoSUlTkh5DjrQ==
+            -----END PUBLIC KEY-----
+        ctlog:
+          insecureIgnoreTlog: true
+          insecureIgnoreSCT: true
+  validations:
+    - expression: "images.containers.map(image, verifyImageSignatures(image, [attestors.cosign])).all(e, e > 0)"
+      message: "image signature verification failed: the image is unsigned or signed with another key"

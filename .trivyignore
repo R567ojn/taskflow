@@ -1,0 +1,2 @@
+# Vulnerability exceptions. Format: a comment line "# expires: YYYY-MM-DD owner: NAME reason: TEXT" then the CVE id.
+# scripts/check_exceptions.py fails the pipeline when an expiry date has passed. See docs/security-policy.md.

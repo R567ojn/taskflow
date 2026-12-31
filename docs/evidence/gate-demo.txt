@@ -1,0 +1,9 @@
+BLOCKED change (requests==2.19.1): exit code 1
+Found 37 known vulnerabilities in 3 packages
+Name     Version ID              Fix Versions
+-------- ------- --------------- -------------
+requests 2.19.1  PYSEC-2018-28   2.20.0
+requests 2.19.1  PYSEC-2018-28   2.20.0
+requests 2.19.1  PYSEC-2023-74   2.31.0
+
+ALLOWED change (no dependency risk added): exit code 0
