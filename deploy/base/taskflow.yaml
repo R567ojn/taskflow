@@ -9,7 +9,20 @@ spec:
     type: RollingUpdate
     rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
   template:
-    metadata: { labels: { app: taskflow } }
+    metadata:
+      labels: { app: taskflow }
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/agent-pre-populate-only: "true"
+        vault.hashicorp.com/role: "taskflow"
+        vault.hashicorp.com/agent-inject-secret-db: "secret/data/taskflow/db"
+        vault.hashicorp.com/agent-inject-template-db: |
+          {{- with secret "secret/data/taskflow/db" -}}
+          export DATABASE_URL="postgresql://{{ .Data.data.username }}:{{ .Data.data.password }}@postgres:5432/taskflow"
+          {{- end }}
+        vault.hashicorp.com/agent-requests-cpu: "20m"
+        vault.hashicorp.com/agent-requests-mem: "32Mi"
+        vault.hashicorp.com/agent-limits-mem: "64Mi"
     spec:
       securityContext:
         runAsNonRoot: true
@@ -21,15 +34,13 @@ spec:
         - name: api
           image: taskflow:1.5.0
           imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", ". /vault/secrets/db && exec python -m uvicorn src.main:app --host 0.0.0.0 --port 8000"]
           ports: [{ containerPort: 8000, name: http }]
           env:
             - name: APP_VERSION
               value: "1.5.0"
             - name: REDIS_URL
               value: redis://redis:6379/0
-            - name: DATABASE_URL
-              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)
-          envFrom: [{ secretRef: { name: db-credentials } }]
           startupProbe:
             httpGet: { path: /healthz, port: http }
             failureThreshold: 30
@@ -46,6 +57,7 @@ spec:
             preStop:
               exec: { command: ["sh", "-c", "sleep 5"] }
           securityContext:
+            runAsNonRoot: true
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: { drop: ["ALL"] }

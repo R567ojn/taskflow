@@ -1,0 +1,48 @@
+name: security
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: '0 3 * * 1' }]   # weekly: new CVEs appear after your last build
+permissions: { contents: read }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, security-events: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # secret scanning needs full history
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Exception expiry check
+        run: python scripts/check_exceptions.py .trivyignore
+      - name: Static analysis (SAST)
+        continue-on-error: true  # TEMPORARY: see docs/security-findings.md
+        run: |
+          pip install bandit
+          bandit -r src/ -ll -f txt
+      - name: Dependency scan (SCA)
+        continue-on-error: true  # TEMPORARY: 22 findings tracked in docs/security-findings.md with a deadline; delete this line when they are fixed
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
+      - name: Build
+        run: docker build -t taskflow:${{ github.sha }} .
+      - name: Image scan
+        continue-on-error: true  # TEMPORARY: 14 findings tracked in docs/security-findings.md with a deadline; delete this line when they are fixed
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: taskflow:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          trivyignores: .trivyignore
+          exit-code: '1'
+      - name: SBOM
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+          syft taskflow:${{ github.sha }} -o cyclonedx-json > sbom.json
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.json }
+      - name: IaC scan
+        uses: bridgecrewio/checkov-action@v12
+        with: { directory: infra/, soft_fail: true }   # TEMPORARY: baseline findings are tracked; remove soft_fail once cleared

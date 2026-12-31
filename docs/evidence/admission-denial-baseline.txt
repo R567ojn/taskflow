@@ -1,0 +1,1 @@
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-finegrained-pod-baseline" denied the request: Policy pod-baseline failed: require-non-root: containers must set securityContext.runAsNonRoot to true

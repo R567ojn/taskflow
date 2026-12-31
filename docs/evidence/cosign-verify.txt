@@ -1,0 +1,2 @@
+
+[{"critical":{"identity":{"docker-reference":"localhost:5001/taskflow@sha256:6f0e2867a74253aa492f71908fa26ce53d6b5b46da44aeeb6bf7c3f6558ae351"},"image":{"docker-manifest-digest":"sha256:6f0e2867a74253aa492f71908fa26ce53d6b5b46da44aeeb6bf7c3f6558ae351"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
