@@ -1,0 +1,9 @@
+# Canary experiment 2027-01-02T01:07:11+01:00
+--- good release (1.5.1): the analysis passes and the rollout completes
+--- bad release (1.5.0-bad: /tasks returns 500): the analysis must abort the rollout
+01:07:54 rollout aborted automatically 34 s after the push: RolloutAborted: Rollout aborted update to revision 3: Background analysis phase error/failed: Metric "success-rate" assessed Failed due to failed (1) > failureLimit (0)
+  taskflow-69667976f6-3  Failed
+stable Service: 10/10 requests answered 200 after the abort
+Rollout status: Degraded
+argocd view: sync=Synced health=Degraded
+--- recovery: git revert the bad release

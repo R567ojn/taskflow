@@ -1,0 +1,10 @@
+# Release + revert experiment 2027-01-02T01:03:09+01:00
+01:03:09 pushed release 1.5.1 to the config repository
+deployment "taskflow-prod" successfully rolled out
+01:03:37 prod runs taskflow:1.5.1 (28 s after the push)
+01:03:37 git revert HEAD && git push (rollback)
+deployment "taskflow-prod" successfully rolled out
+01:04:08 prod is back on taskflow:1.5.0 (31 s after the revert)
+  93f1996 Revert "chore(deploy): promote taskflow 1.5.1 to prod"
+  bf2b236 chore(deploy): promote taskflow 1.5.1 to prod
+  ff47e22 feat: initial environments, Argo CD Applications, datastores and canary demo

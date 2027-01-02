@@ -1,0 +1,5 @@
+# Self-heal experiment 2027-01-02T01:02:59+01:00
+committed state: deployment taskflow-prod-worker replicas=2
+01:02:59 kubectl -n prod scale deployment/taskflow-prod-worker --replicas=6
+01:03:09 replicas back to 2: restored by Argo CD after 10 s
+Note: the API Deployment is owned by the HPA (ignoreDifferences on /spec/replicas), so the experiment uses the worker, whose replica count is committed.

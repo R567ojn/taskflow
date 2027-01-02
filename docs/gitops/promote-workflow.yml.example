@@ -1,0 +1,16 @@
+# Example only (not active): CI promotes by committing to the CONFIG repository; it never touches the cluster.
+# Needs a fine-grained token limited to the config repo, stored as the secret CONFIG_REPO_TOKEN.
+  promote:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: OWNER/taskflow-config
+          token: ${{ secrets.CONFIG_REPO_TOKEN }}
+      - run: |
+          yq -i '.image.digest = "${{ needs.build.outputs.digest }}"' environments/dev/values.yaml
+          git config user.name "ci-bot"
+          git config user.email "ci@example.com"
+          git commit -am "chore(deploy): promote ${{ needs.build.outputs.digest }} to dev"
+          git push

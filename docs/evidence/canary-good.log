@@ -1,0 +1,19 @@
+# Good canary 2027-01-02T01:37:21+01:00
+stable before: 8568f7f978, image taskflow:1.5.1
+01:37:22 pushed release 1.5.2 to the config repository
+  01:37:31 phase=Healthy step=6 weight=
+  01:37:59 phase=Progressing step=0 weight=
+  01:38:23 phase=Progressing step=1 weight=
+  01:38:34 phase=Paused step=1 weight=
+  01:38:48 phase=Paused step=2 weight=
+  01:39:17 phase=Progressing step=2 weight=
+  01:40:15 phase=Paused step=3 weight=
+  01:40:44 phase=Progressing step=4 weight=
+  01:40:52 phase=Progressing step=5 weight=
+  01:41:07 phase=Paused step=5 weight=
+  01:41:27 phase=Paused step=6 weight=
+  01:41:44 phase=Progressing step=6 weight=
+  01:42:18 phase=Healthy step=6 weight=
+phases observed during the release: Healthy Progressing Paused
+  taskflow-f688758b4-2  Successful
+final: image=taskflow:1.5.2 stable=f688758b4 phase=Healthy duration 296 s; analysis runs successful=1 failed=0
