@@ -1,0 +1,4 @@
+NAME                       SYNC STATUS   HEALTH STATUS
+taskflow-canary            Synced        Healthy
+taskflow-prod              Synced        Healthy
+taskflow-prod-datastores   Synced        Healthy

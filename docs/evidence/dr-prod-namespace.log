@@ -1,0 +1,6 @@
+# Disaster recovery 2027-01-02T01:10:52+01:00
+01:10:52 kubectl delete namespace prod
+01:11:23 namespace gone (31 s)
+01:11:40 namespace re-created by Argo CD; db-credentials restored out of band at +48s
+01:12:07 all 6 pods Running and Ready: full recovery in 75 s
+API after recovery: HTTP 200; the row written before the disaster is LOST
